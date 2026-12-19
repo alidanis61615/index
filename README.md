@@ -2,6 +2,12 @@
   <img src="assets/profile-banner.svg" alt="Ali Danış — Yazılım Geliştirici, Mobil Teknolojileri mezunu" width="100%">
 </p>
 
+## English overview
+
+This repository hosts Ali Danış’s personal developer portfolio and additional learning projects, including Kotlin and Unity examples. The main mobile and web applications are maintained in separate repositories.
+
+---
+
 <p align="center">
   <a href="https://www.linkedin.com/in/alidanis61615/"><b>İletişim / LinkedIn</b></a> ·
   <a href="https://alidanis61615.github.io/index/"><b>Canlı portföy</b></a> ·
