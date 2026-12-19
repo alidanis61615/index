@@ -8,6 +8,12 @@
 >
 > [Source code](https://github.com/alidanis61615/index) · [Automated checks](https://github.com/alidanis61615/index/actions) · [Developer profile](https://github.com/alidanis61615)
 
+## Verified quality checks
+
+[Successful GitHub Actions run](https://github.com/alidanis61615/index/actions/runs/50491326646) — JavaScript syntax check, site packaging and GitHub Pages deployment passed in this recorded run. This is historical CI evidence, not a guarantee for every subsequent commit or a physical-device test.
+
+[Latest CI results](https://github.com/alidanis61615/index/actions)
+
 ## English overview
 
 This repository hosts Ali Danış’s personal developer portfolio and additional learning projects, including Kotlin and Unity examples. The main mobile and web applications are maintained in separate repositories.
