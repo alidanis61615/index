@@ -1,0 +1,33 @@
+name: Portfolio checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check script.js
+      - name: Verify portfolio entry and local resources
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+          from pathlib import Path
+          class Site(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  for key,url in attrs:
+                      if key not in ('src','href') or not url: continue
+                      u=urlsplit(url)
+                      if u.scheme or u.netloc or not u.path or u.path.startswith('/'): continue
+                      assert Path(unquote(u.path)).exists(), url
+          html=Path('index.html').read_text()
+          assert '<title' in html and 'script.js' in html and 'style.css' in html
+          Site().feed(html)
+          PY
